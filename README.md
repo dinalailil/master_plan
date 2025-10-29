@@ -51,3 +51,23 @@ Getter kedua, completenessMessage, digunakan untuk membuat pesan ringkasan tenta
 Kesimpulan dari Praktikum 2 – State Management dengan InheritedNotifier adalah bahwa penggunaan InheritedNotifier dapat mempermudah proses berbagi dan memperbarui data antar widget tanpa perlu mengoper variabel secara manual melalui konstruktor. Dengan pendekatan ini, data seperti daftar rencana (Plan) dapat diakses dan diperbarui oleh banyak widget secara reaktif, yang berarti setiap kali data berubah, tampilan (UI) akan otomatis menyesuaikan diri.
 
 Selain itu, praktikum ini juga memberikan pemahaman tentang cara mengelola state secara efisien menggunakan konsep ValueNotifier, ValueListenableBuilder, dan getter dinamis seperti completedCount dan completenessMessage untuk menampilkan progres tugas secara real time. Dengan begitu, aplikasi menjadi lebih responsif dan mudah dipelihara.
+
+## Hasil Output Praktikum 3
+Soal!
+1. Berdasarkan Praktikum 3 yang telah Anda lakukan, jelaskan maksud dari gambar diagram berikut ini!
+<img src="images/03.png" width="250">
+2. Lakukan capture hasil dari Langkah 14 berupa GIF, kemudian jelaskan apa yang telah Anda buat!
+
+JAWABAN
+
+1. Diagram tersebut menjelaskan alur navigasi dan hierarki widget dalam aplikasi Master Plan pada Praktikum 3 Flutter.
+Bagian kiri menunjukkan tampilan awal aplikasi, yaitu halaman PlanCreatorScreen yang berfungsi untuk menampilkan daftar semua plan (rencana). Struktur widget-nya dimulai dari MaterialApp,PlanProvider (penyedia data global),PlanCreatorScreen, lalu di dalamnya terdapat Column yang berisi TextField (untuk menambah plan baru) dan Expanded,ListView (untuk menampilkan daftar plan).
+Sedangkan bagian kanan menunjukkan halaman PlanScreen yang ditampilkan setelah pengguna memilih salah satu plan. Perpindahan dari kiri ke kanan terjadi menggunakan Navigator.push(), yaitu mekanisme navigasi Flutter untuk membuka halaman baru.
+Di halaman PlanScreen, struktur widget dimulai dari MaterialApp,PlanScreen,Scaffold,Column, yang di dalamnya terdapat Expanded (berisi ListView untuk menampilkan daftar tugas) dan SafeArea (berisi Text untuk menampilkan progress atau status penyelesaian tugas).
+Jadi, diagram ini menjelaskan perpindahan antar layar (navigasi) dari tampilan daftar plan ke tampilan detail plan, serta memperlihatkan peran masing-masing widget dalam membangun antarmuka aplikasi Flutter.
+
+2. Praktikum 3 membahas tentang penerapan state management tingkat lanjut di Flutter menggunakan InheritedNotifier dan ValueNotifier.
+Tujuannya adalah agar data (seperti daftar rencana dan tugas) bisa dibagikan dan diperbarui antar widget tanpa harus mengoper variabel secara manual melalui konstruktor. 
+
+<p align="center"><img src="gif/output3.gif" alt="Demo Aplikasi" width="350">
+</p>
