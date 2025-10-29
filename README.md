@@ -22,20 +22,32 @@ soal!
 
 JAWABAN
 
-1.Langkah 4 bertujuan untuk menyederhanakan proses impor model data dalam proyek Flutter. Dengan membuat file data_layer.dart yang mengekspor file plan.dart dan task.dart, kita dapat mengimpor semua model hanya melalui satu file saja. Cara ini membuat kode lebih rapi, efisien, dan mudah dikelola, terutama ketika jumlah model bertambah seiring berkembangnya aplikasi.
+1. Langkah 4 bertujuan untuk menyederhanakan proses impor model data dalam proyek Flutter. Dengan membuat file data_layer.dart yang mengekspor file plan.dart dan task.dart, kita dapat mengimpor semua model hanya melalui satu file saja. Cara ini membuat kode lebih rapi, efisien, dan mudah dikelola, terutama ketika jumlah model bertambah seiring berkembangnya aplikasi.
 
-2.Variabel plan pada langkah 6 berfungsi untuk menyimpan data utama dari daftar rencana (tasks) yang sedang dibuat atau dikelola dalam aplikasi. Variabel ini berperan sebagai state yang akan terus berubah seiring pengguna menambahkan, menghapus, atau mengubah tugas. Variabel tersebut dibuat sebagai konstanta (const Plan()) untuk memberikan nilai awal yang konsisten dan menginisialisasi objek Plan saat pertama kali aplikasi dijalankan sebelum ada input dari pengguna. 
+2. Variabel plan pada langkah 6 berfungsi untuk menyimpan data utama dari daftar rencana (tasks) yang sedang dibuat atau dikelola dalam aplikasi. Variabel ini berperan sebagai state yang akan terus berubah seiring pengguna menambahkan, menghapus, atau mengubah tugas. Variabel tersebut dibuat sebagai konstanta (const Plan()) untuk memberikan nilai awal yang konsisten dan menginisialisasi objek Plan saat pertama kali aplikasi dijalankan sebelum ada input dari pengguna. 
 
-3.<p align="center"><img src="gif/output1.gif" alt="Demo Aplikasi" width="350">
+3. ini adalah hasil dari langkah 9(output) 
+<p align="center"><img src="gif/output1.gif" alt="Demo Aplikasi" width="350">
 </p>
+
 4. Pada langkah 11, method initState() digunakan untuk melakukan inisialisasi awal pada stateful widget, yaitu ketika widget pertama kali dibuat. Hal ini membantu menjaga tampilan antarmuka tetap rapi dan responsif saat pengguna selesai mengetik.
 Sementara itu, pada langkah 13, method dispose() berfungsi untuk membersihkan resource ketika widget sudah tidak digunakan lagi atau akan dihapus dari tampilan. 
 Jadi, dapat disimpulkan bahwa initState() digunakan untuk menyiapkan komponen di awal, sedangkan dispose() digunakan untuk membersihkan resource saat lifecycle widget berakhir.
 
 ## Hasil Output Praktikum 2
+Soal!
+1. Jelaskan mana yang dimaksud InheritedWidget pada langkah 1 tersebut! Mengapa yang digunakan InheritedNotifier?
+2. Jelaskan maksud dari method di langkah 3 pada praktikum tersebut! Mengapa dilakukan demikian?
+3. Lakukan capture hasil dari Langkah 9 berupa GIF, kemudian jelaskan apa yang telah Anda buat!
 
-Berikut tampilan hasil dari praktikum 2:
+JAWABAN
 
-<p align="center">
-  <img src="images/01.png" width="250">
+1. kita menggunakan InheritedNotifier karena kita ingin aplikasi secara otomatis memperbarui tampilan ketika ada perubahan data dalam Plan (melalui ValueNotifier), tanpa harus memanggil setState() secara manual di setiap widget.
+2. Getter pertama, completedCount, berfungsi untuk menghitung jumlah task yang sudah selesai dengan cara memfilter daftar tasks menggunakan kondisi task.complete == true, kemudian mengambil jumlahnya menggunakan .length.
+Getter kedua, completenessMessage, digunakan untuk membuat pesan ringkasan tentang kemajuan tugas. Pesan ini akan menampilkan teks seperti "3 out of 5 tasks", yang artinya 3 dari total 5 tugas sudah berhasil diselesaikan.
+3. ini adalah gif langkah 9(output)
+<p align="center"><img src="gif/output2.gif" alt="Demo Aplikasi" width="350">
 </p>
+Kesimpulan dari Praktikum 2 – State Management dengan InheritedNotifier adalah bahwa penggunaan InheritedNotifier dapat mempermudah proses berbagi dan memperbarui data antar widget tanpa perlu mengoper variabel secara manual melalui konstruktor. Dengan pendekatan ini, data seperti daftar rencana (Plan) dapat diakses dan diperbarui oleh banyak widget secara reaktif, yang berarti setiap kali data berubah, tampilan (UI) akan otomatis menyesuaikan diri.
+
+Selain itu, praktikum ini juga memberikan pemahaman tentang cara mengelola state secara efisien menggunakan konsep ValueNotifier, ValueListenableBuilder, dan getter dinamis seperti completedCount dan completenessMessage untuk menampilkan progres tugas secara real time. Dengan begitu, aplikasi menjadi lebih responsif dan mudah dipelihara.
